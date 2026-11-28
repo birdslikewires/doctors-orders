@@ -66,7 +66,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numer
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 const parseDate = (iso) => new Date(`${iso}T12:00:00Z`);
 
-const SHOW_NAMES = { take: "The Take", take2: "Take Two", ultra: "Take Ultra" };
+const SHOW_NAMES = { take: "The Take", bonus: "Extra Takes", take2: "Take Two", ultra: "Take Ultra" };
 
 // ---------------------------------------------------------------------------
 // Extra Takes decryption (AES-GCM, key from PBKDF2 of the passphrase)
@@ -203,6 +203,7 @@ function render() {
       addBadge(`${future ? "Out" : "Released"} ${shortDate.format(release)}`, inCinemas(review) ? "cinema" : "");
     }
     if (review.tv) addBadge("TV");
+    if (review.reissue) addBadge("Reissue");
     if (ep.show !== "take") addBadge(SHOW_NAMES[ep.show], "extra");
     if (review.approx) addBadge("No timestamp");
 

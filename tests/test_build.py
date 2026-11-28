@@ -61,6 +61,34 @@ class TimecodeTests(unittest.TestCase):
     def test_single_stray_time_is_not_a_block(self):
         self.assertEqual(films("Doors open 19:30 for the Christmas show"), [])
 
+    def test_extra_takes_segments_are_skipped(self):
+        desc = (
+            "00:00 Questions Schmestions\n05:00 One Frame Back: Films Set in Naples\n10:00 Oen Frame Back\n"
+            "15:00 Five Question Film Club\n20:00 Weekend Watchlist / Weekend Notlist\n25:00 Pretentious, Moi?\n"
+            "30:00 MORE Paul Mescal\n35:00 More Billy Crystal\n40:00 Redactor routine\n45:00 Hexed\n50:00 More Than Ever\n"
+            "Simon talks to Billy Crystal about his new film."
+        )
+        self.assertEqual(films(desc), [("Hexed", 2700), ("More Than Ever", 3000)])
+
+    def test_extra_takes_prefixes(self):
+        desc = (
+            "01:00 Bonus Review: Wendell and Wild\n02:00 Bonus Reiew: Kaliedoscope\n03:00 BONUS REVIEW: Inland\n"
+            "04:00 Take It Or Leave It: You Decide – Succession\n05:00 Take It or Leave It\n06:00 Girls Girls Girls – bonus\n"
+            "07:00 *SPOILER ALERT* Mark and Simon Spoil Everything: Wolf of Wall Street"
+        )
+        self.assertEqual(
+            [f for f, _ in films(desc)],
+            ["Wendell and Wild", "Kaliedoscope", "Inland", "Succession", "Girls Girls Girls", "Wolf of Wall Street"],
+        )
+
+    def test_reissues(self):
+        desc = "01:00 Marie Antoinette reissue\n02:00 Amélie 25th anniversary rerelease\n03:00 Raging Bull (4k Restoration)\n04:00 Mean Streets 50th Anniversary\n05:00 Restoration review"
+        found = build.timecoded_reviews(desc, 5400)
+        self.assertEqual(
+            [(r["film"], r["reissue"]) for r in found],
+            [("Marie Antoinette", True), ("Amélie", True), ("Raging Bull", True), ("Mean Streets", True), ("Restoration", False)],
+        )
+
 
 class FallbackTests(unittest.TestCase):
     def test_quoted_titles(self):
@@ -99,6 +127,38 @@ class SealerTests(unittest.TestCase):
         self.assertEqual(sealed, sealer.seal("https://example.com/a.mp3"))
         raw = base64.b64decode(sealed)
         self.assertEqual(AESGCM(sealer.key).decrypt(raw[:12], raw[12:], None), b"https://example.com/a.mp3")
+
+
+class TwinTests(unittest.TestCase):
+    @staticmethod
+    def ep(title, day, desc, source):
+        import datetime as dt
+        published = dt.datetime(2026, 11, day, 15, 30, tzinfo=dt.timezone.utc)
+        return {"title": title, "published": published, "date": published.date().isoformat(), "description": desc,
+                "duration": 5000, "show": "take", "source": source, "audio": f"https://example.com/{source}{day}.mp3"}
+
+    def test_bonus_episode_does_not_steal_the_twin(self):
+        main = self.ep("Is Ebenezer Good?", 12, "07:46 How to Rob a Bank review\n40:13 Ebenezer review", "main")
+        # The bonus episode comes first in the feed and shares a word with the main title.
+        bonus = self.ep("Was Mark wrong about Marie Antoinette? Is it good?", 12, "15:51 Prima Facie\n29:06 Marie Antoinette reissue", "extra")
+        ad_free = self.ep("Is Ebenezer Good? (Ad-Free)", 12, "07:46 How to Rob a Bank review\n40:13 Ebenezer review", "extra")
+        twins = build.pair_twins([bonus, ad_free], [main])
+        self.assertIs(twins[id(main)], ad_free)
+
+    def test_twin_found_by_films_when_titles_differ(self):
+        main = self.ep("Does WILD HORSE NINE beat BANSHEES?", 5, "09:15 La Bola Negra review\n47:06 Wild Horse Nine review", "main")
+        ad_free = self.ep("Martin McDonagh is back", 5, "09:15 La Bola Negra review\n47:06 Wild Horse Nine review", "extra")
+        self.assertIs(build.pair_twins([ad_free], [main])[id(main)], ad_free)
+
+    def test_build_marks_unpaired_extras_as_bonus(self):
+        public = FeedTests.FEED
+        private = public.replace(b"Big week", b"Big week (Ad-Free)").replace(b"<item><title>Trailer", (
+            b"<item><title>Is Blade Runner 2099 any good?</title><pubDate>Thu, 26 Nov 2026 16:00:00 -0000</pubDate>"
+            b"<description>18:38 Hexed\n27:46 One Frame Back</description><enclosure url=\"https://example.com/b.mp3\"/></item>"
+            b"<item><title>Trailer"))
+        out = build.build(public, private, None, use_network=False, today=__import__("datetime").date(2026, 11, 28))
+        self.assertEqual(sorted((e["id"], e["show"]) for e in out["episodes"]), [("2026-11-26", "take"), ("2026-11-26-bonus", "bonus")])
+        self.assertEqual([(r["film"], r["ep"]) for r in out["reviews"]], [("Minotaur", "2026-11-26"), ("Hexed", "2026-11-26-bonus")])
 
 
 class FeedTests(unittest.TestCase):

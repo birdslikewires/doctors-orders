@@ -10,13 +10,23 @@ It's an unofficial fan index, with no affiliation to Kermode & Mayo, Sony Music 
 - Shows a line from the episode notes about each film, so you can tell at a glance whether it's for you.
 - Links each recent film to its page on [myvue.com](https://www.myvue.com) when one exists, with Vue's release date. The "In cinemas" filter shows films released in the last six weeks or still to come.
 - Lets you star films you want to see and tick off ones you've seen. These marks live in your browser only.
-- Optionally includes Extra Takes (the ad-free show and Take Two), without publishing your private feed. See below.
+- Optionally includes Extra Takes (the ad-free show, the weekly bonus episode and Take Two), without publishing your private feed. See below.
 
 ## How it updates
 
 A GitHub Actions workflow ([update.yml](.github/workflows/update.yml)) runs daily, plus every couple of hours on Thursday afternoons and Friday mornings when new episodes usually arrive. It runs the tests, builds `site/reviews.json` with [scripts/build.py](scripts/build.py), and deploys the `site` folder to GitHub Pages. The only cached state committed back to the repository is the Apple Podcasts and Vue lookups in `data/`.
 
 The build uses only the Python standard library, apart from `cryptography` for the Extra Takes encryption.
+
+## Vue links
+
+Vue's website sits behind Cloudflare, which refuses requests from cloud servers such as GitHub's, so the scheduled build can only use Vue links that are already in `data/vue-cache.json`. To add links for newly reviewed films, run this from a home connection:
+
+```bash
+scripts/vue-refresh.sh
+```
+
+It reads the published `reviews.json` (so it needs no secrets), looks up recent films on myvue.com, then commits and pushes the cache, which redeploys the site. When Vue lists a film under a different name, the lookup also checks the slugs on Vue's What's On and Coming Soon pages (so "Hexed" finds `disneys-hexed`). Anything it still misses can go in the `vue` section of the overrides file.
 
 ## Setting up GitHub Pages
 
@@ -33,7 +43,7 @@ The Extra Takes feed URL contains your personal subscriber token, so it never ap
 
 During the build, film names, episode titles and timecodes from the private feed are published like any other episode, but the private audio URLs are encrypted with AES-GCM using a key derived from the passphrase (PBKDF2-SHA256, 600,000 iterations). Your browser decrypts them locally, and keeps the derived key in local storage so you only enter it once per device. Without the passphrase, Extra Takes episodes still appear in the list but can't be played.
 
-Ad-free episodes are matched to their public twins by date and title. If the ad-free notes carry their own timecodes they're used for ad-free playback; otherwise the public ones are.
+Most weeks the private feed carries both an ad-free copy of the main show and a separate bonus episode. Ad-free copies are matched to their public twins by date and by title or the films reviewed, and the rest are listed as Extra Takes episodes. If the ad-free notes carry their own timecodes they're used for ad-free playback; otherwise the public ones are.
 
 ## A note on timings
 

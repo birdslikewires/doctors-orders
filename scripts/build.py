@@ -171,10 +171,15 @@ SKIP_LABEL = re.compile(
         they\s+lived\s+their\s+dash.* | (?:mark[’']?s\s+)?(?:best|worst|top|bottom)\b.*\b(?:of|films?|tv|\d+)\b.* |
         ooh\s+matreon.* | e-?mails? | listener\s.* | outro | end(?:\s+of\s+show)? | credits | news | .*\bquiz\b.* |
         film\s+of\s+the\s+week | trailer | take\s+(?:two|2|ultra)\b.* | part\s+\d+ | .*\bhighlights?\b.* |
-        .*\bspecial\b.* | the\s+redactor.* | sign[\s-]?off | wrap[\s-]?up | goodbye | .*\bdiscussion\b.* |
+        .*\bspecial\b.* | redactor.* | sign[\s-]?off | wrap[\s-]?up | goodbye | .*\bdiscussion\b.* |
         elevator\s+jokes? | last\s+week[’']?s\s+streamers | .*\bworld\s+cup\b.* | .*\bcup\s+final\b.* |
         summer\s+preview | remembering\s.* | .*\bdraw\b | ask\s+the\s+.* | reaction | .*\bgo\s+to\b.* |
-        \d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b.* | .*@
+        \d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b.* | .*@ |
+        # Regular Extra Takes segments
+        questions?\s+schmestions? | o(?:ne|en)\s+frame\s+back.* | five\s+questions?\s+film\s+club.* |
+        (?:weekend\s+|christmas\s+)?watch\s*list.* | .*\bnot\s*list\b.* | pretentious,?\s+moi.* | plot\s+smash.* |
+        physical\s+product.* | midwinter\s+break | markstermind.* | news(?:\s+and\s+travel)? | backstage\s+extras |
+        .*\bpredictions?\b.* | look\s+ahead\b.* | .*\bfeature | .*\bfilms\s+of\s+the\s+year\b.* | .*\bbest\s+and\s+worst\b.*
     )$""",
     re.I | re.X,
 )
@@ -202,23 +207,55 @@ def to_seconds(stamp: str, duration: int | None) -> int:
     return m * 60 + s
 
 
-REVIEW_WORD = r"\b(?:review(?:ed)?|revew|reivew|verdict)\b"
+REVIEW_WORD = r"\b(?:review(?:ed)?|revew|reivew|reiew|verdict)\b"
+
+# "Take It Or Leave It: You Decide – Succession", "*SPOILER ALERT* Mark and Simon Spoil Everything: Se7en"
+SEGMENT_PREFIX = re.compile(
+    r"^(?:take\s+it\s+or\s+leave(?:\s+it)?\s*[:,–—-]?\s*(?:you\s+decide\b\s*[:,–—-]?\s*)?"
+    r"|\*?\s*spoiler\s+alert\s*\*?[^:]*:\s*)",
+    re.I,
+)
+# "Marie Antoinette reissue", "Amélie 25th anniversary rerelease", "Raging Bull (4k Restoration)"
+REISSUE = re.compile(
+    r"\s+[-–—(]?\s*(?:\d+(?:st|nd|rd|th)\s+anniversary\s*)?(?:re-?issue|re-?release|(?:4k\s+)?restoration)\s*\)?$"
+    r"|\s+[-–—(]?\s*\d+(?:st|nd|rd|th)\s+anniversary\s*\)?$",
+    re.I,
+)
 
 
-def clean_label(label: str) -> tuple[str, bool]:
-    """Strip separators and the word 'review'. Returns (name, said_review)."""
+def clean_label(label: str) -> tuple[str, bool, bool]:
+    """Strip separators and the word 'review'. Returns (name, said_review, reissue)."""
     s = tidy(label)
     s = re.sub(r"\(\s*clip\b.*$", "", s, flags=re.I)  # "(clip 05:37 – 06:10)"
     s = re.sub(r"[-–—+|(:]+\s*$", "", s).strip()
     said_review = bool(re.search(REVIEW_WORD, s, re.I))
-    s = re.sub(rf"(?i)^(?:mark[’']?s\s+)?{REVIEW_WORD}(?:\s+of)?\s*[:\-–—]?\s*", "", s)
+    s = re.sub(rf"(?i)^(?:mark[’']?s\s+|bonus\s+)?{REVIEW_WORD}(?:\s+of)?\s*[:\-–—]?\s*", "", s)
+    prefixed = SEGMENT_PREFIX.match(s)
+    if prefixed:
+        s = s[prefixed.end():]
+        said_review = said_review or bool(s.strip())  # a named title after the prefix is a review
+    reissue = False
     for _ in range(2):
         s = re.sub(r"(?i)\s*[-–—:,]?\s*\b(?:pt|part|p)\.?\s*\d+\s*$", "", s)  # "pt 2", "p1"
         s = re.sub(rf"(?i)\s*[-–—:]?\s*{REVIEW_WORD}\s*[.!:]?$", "", s)
         s = re.sub(r"(?i)\s+overview$", "", s)
+        s = re.sub(r"(?i)\s*[-–—]\s*bonus$", "", s)  # "Girls Girls Girls – bonus"
+        s, n = REISSUE.subn("", s)
+        reissue = reissue or bool(n)
     s = re.sub(r"\s*\([^)]*,[^)]*\)\s*$", "", s)  # "(Alexander Payne, Universal)"
     s = s.strip(" \t'\"‘’“”.,;:-–—")
-    return s, said_review
+    return s, said_review, reissue
+
+
+def is_extended_interview(name: str, description: str) -> bool:
+    """Extra Takes lists longer guest chats as "MORE Paul Mescal" or "More Billy Crystal" (but not "More Than Ever")."""
+    m = re.match(r"^(MORE|More)\s+(.+)$", name)
+    if not m:
+        return False
+    parts = [p.strip() for p in re.split(r"\s+(?:and|&)\s+|,\s*", m.group(2)) if p.strip()]
+    if not parts or not all(PERSON.match(p) for p in parts):
+        return False
+    return m.group(1) == "MORE" or looks_like_guest(m.group(2), description)
 
 
 def looks_like_guest(name: str, description: str) -> bool:
@@ -255,14 +292,14 @@ def timecoded_reviews(description: str, duration: int | None, strict: bool = Fal
             t += 3600  # "00:31 Mission Impossible review" after 38:38 really means 1:00:31
         if time_first:
             prev = t
-        name, said_review = clean_label(label)
+        name, said_review, reissue = clean_label(label)
         if not name or not re.search(r"[A-Za-z0-9]", name):
             continue
-        if re.match(r"(?i)^(the\s+)?(box\s*office|interview|laughter\s+lift)", name):
+        if re.match(r"(?i)^(the\s+)?(box\s*office|interview|laughter\s+lift)", name) or is_extended_interview(name, description):
             continue
         if not said_review and (strict or SKIP_LABEL.match(name) or looks_like_guest(name, description)):
             continue
-        found.append({"film": name, "t": t, "said_review": said_review})
+        found.append({"film": name, "t": t, "said_review": said_review, "reissue": reissue})
     if lines_with_times < 2:
         return []
     return found
@@ -469,6 +506,7 @@ def vue_known_slugs() -> set[str]:
 def add_vue(reviews: list[dict], episodes: dict, cache: dict, overrides: dict, today: dt.date) -> None:
     manual = {norm(k): v for k, v in overrides.get("vue", {}).items()}
     known = None
+    blocked = False
     for r in reviews:
         key = norm(r["film"])
         if r.get("tv"):
@@ -480,11 +518,19 @@ def add_vue(reviews: list[dict], episodes: dict, cache: dict, overrides: dict, t
         forced = manual.get(key)
         if forced and (entry or {}).get("slug") != forced:
             entry, recent = None, True
-        if recent and (entry is None or stale_miss):
+        if recent and (entry is None or stale_miss) and not blocked:
             if known is None and not forced:
                 known = vue_known_slugs()
             try:
                 found = vue_lookup(r["film"], known or set(), only=forced)
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429):
+                    # Vue's Cloudflare turns away cloud servers such as GitHub's; scripts/vue_refresh.py fills the gaps.
+                    print(f"note: Vue refused the lookup (HTTP {e.code}), so only cached Vue links are used this run", file=sys.stderr)
+                    blocked = True
+                else:
+                    print(f"warning: Vue lookup failed for {r['film']}: {e}", file=sys.stderr)
+                continue
             except (urllib.error.URLError, TimeoutError) as e:
                 print(f"warning: Vue lookup failed for {r['film']}: {e}", file=sys.stderr)
                 continue
@@ -499,23 +545,44 @@ def add_vue(reviews: list[dict], episodes: dict, cache: dict, overrides: dict, t
 # Extra Takes (private feed)
 # --------------------------------------------------------------------------
 
+AD_FREE = re.compile(r"\(?\s*\bad[\s-]*free\b\s*\)?", re.I)
+
+
+def jaccard(a: set, b: set) -> float:
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
 def title_similarity(a: str, b: str) -> float:
-    ta, tb = set(norm(a).split()), set(norm(b).split())
-    if not ta or not tb:
-        return 0.0
-    return len(ta & tb) / len(ta | tb)
+    return jaccard(set(norm(AD_FREE.sub(" ", a)).split()), set(norm(AD_FREE.sub(" ", b)).split()))
 
 
-def match_public(private_ep: dict, public_eps: list[dict]) -> dict | None:
-    best, best_score = None, 0.0
-    for ep in public_eps:
-        gap = abs((ep["published"] - private_ep["published"]).total_seconds()) / 86400
-        if gap > 3.5:
+def pair_twins(private_eps: list[dict], public_eps: list[dict]) -> dict[int, dict]:
+    """Match each ad-free copy to its public episode. Returns {id(public episode): private episode}.
+
+    Most weeks the private feed carries both an ad-free copy of the main show and a separate bonus
+    episode published the same day, so pairs are chosen by best match across the whole feed rather
+    than first come, first served. Titles usually match; failing that, the same films being reviewed
+    gives it away.
+    """
+    films = {id(ep): {norm(r["film"]) for r in extract_reviews(ep)} for ep in private_eps + public_eps}
+    candidates = []
+    for pep in private_eps:
+        if pep["show"] != "take":
             continue
-        score = title_similarity(ep["title"], private_ep["title"]) + (0.5 if gap < 1.5 else 0)
-        if score > best_score:
-            best, best_score = ep, score
-    return best if best_score >= 0.6 else None
+        for ep in public_eps:
+            gap = abs((ep["published"] - pep["published"]).total_seconds()) / 86400
+            if gap > 3.5:
+                continue
+            score = max(title_similarity(ep["title"], pep["title"]), jaccard(films[id(ep)], films[id(pep)]))
+            if score >= 0.5:
+                candidates.append((score, -gap, id(pep), id(ep), pep))
+    twins, used = {}, set()
+    for score, _, pid, eid, pep in sorted(candidates, key=lambda c: c[:2], reverse=True):
+        if pid in used or eid in twins:
+            continue
+        twins[eid] = pep
+        used.add(pid)
+    return twins
 
 
 class Sealer:
@@ -567,14 +634,15 @@ def build(public_xml: bytes, private_xml: bytes | None, passphrase: str | None, 
         apple_cache = apple_links(public_eps, apple_cache)
 
     # Pair ad-free twins with their public episode; everything else in the private feed stands alone.
-    twins: dict[int, dict] = {}
+    twins = pair_twins(private_eps, public_eps)
+    paired = {id(p) for p in twins.values()}
     extras = []
     for pep in private_eps:
-        match = match_public(pep, public_eps) if pep["show"] == "take" else None
-        if match is not None and id(match) not in twins:
-            twins[id(match)] = pep
-        else:
-            extras.append(pep)
+        if id(pep) in paired:
+            continue
+        if pep["show"] == "take":
+            pep["show"] = "bonus"  # the weekly Extra Takes episode
+        extras.append(pep)
 
     taken: set[str] = set()
     episodes_out, reviews_out = {}, []
@@ -612,6 +680,8 @@ def build(public_xml: bytes, private_xml: bytes | None, passphrase: str | None, 
                 item["tx"] = tx
             if r.get("tv") or TV_HINT.search(r["film"]):
                 item["tv"] = True
+            if r.get("reissue"):
+                item["reissue"] = True
             if r["t"] is None:
                 item["approx"] = True
             reviews_out.append(item)
