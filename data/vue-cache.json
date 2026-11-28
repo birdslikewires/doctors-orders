@@ -1,4 +1,19 @@
 {
+ "50 years of punk": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
+ "a talent for murder": {
+  "checked": "2026-11-28",
+  "release": "2026-11-20",
+  "slug": "a-talent-for-murder"
+ },
+ "ali g who iz i": {
+  "checked": "2026-11-28",
+  "release": "2026-10-23",
+  "slug": "ali-g-who-iz-i"
+ },
  "all rivers spill their story to the sea": {
   "checked": "2026-11-28",
   "release": null,
@@ -14,6 +29,16 @@
   "release": "2026-10-30",
   "slug": "animol"
  },
+ "april x": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
+ "babystar": {
+  "checked": "2026-11-28",
+  "release": "2026-09-25",
+  "slug": "babystar"
+ },
  "bad apples": {
   "checked": "2026-11-28",
   "release": "2026-09-18",
@@ -24,10 +49,20 @@
   "release": "2026-08-28",
   "slug": "bitter-christmas"
  },
+ "blade runner 2099": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
  "boorman and the devil": {
   "checked": "2026-11-28",
   "release": null,
   "slug": null
+ },
+ "buddy": {
+  "checked": "2026-11-28",
+  "release": "2026-11-27",
+  "slug": "buddy"
  },
  "carrie": {
   "checked": "2026-11-28",
@@ -44,6 +79,11 @@
   "release": "2026-08-21",
   "slug": "coyote-vs-acme"
  },
+ "de gaulle resistance": {
+  "checked": "2026-11-28",
+  "release": "2026-08-28",
+  "slug": "de-gaulle-resistance"
+ },
  "digger": {
   "checked": "2026-11-28",
   "release": "2026-10-02",
@@ -53,6 +93,11 @@
   "checked": "2026-11-28",
   "release": "2026-11-13",
   "slug": "ebenezer-a-christmas-carol"
+ },
+ "everest the other side": {
+  "checked": "2026-11-28",
+  "release": "2026-10-30",
+  "slug": "everest-the-other-side"
  },
  "everybody digs bill evans": {
   "checked": "2026-11-28",
@@ -79,6 +124,11 @@
   "release": "2026-11-13",
   "slug": "fjord"
  },
+ "flushed away": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
  "focker in law": {
   "checked": "2026-11-28",
   "release": "2026-11-25",
@@ -88,6 +138,11 @@
   "checked": "2026-11-28",
   "release": "2026-10-16",
   "slug": "forgotten-island"
+ },
+ "gail daughtrey and the celebrity sex pass": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
  },
  "ghosts the possession of button house": {
   "checked": "2026-11-28",
@@ -109,10 +164,25 @@
   "release": "2026-09-25",
   "slug": "her-private-hell"
  },
+ "hexed": {
+  "checked": "2026-11-28",
+  "release": "2026-11-27",
+  "slug": "disneys-hexed"
+ },
  "how to rob a bank": {
   "checked": "2026-11-28",
   "release": "2026-11-13",
   "slug": "how-to-rob-a-bank"
+ },
+ "hunt for the wilderpeople": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
+ "i love boosters": {
+  "checked": "2026-11-28",
+  "release": "2026-10-30",
+  "slug": "i-love-boosters"
  },
  "i play rocky": {
   "checked": "2026-11-28",
@@ -129,10 +199,25 @@
   "release": "2026-08-07",
   "slug": "ice-cream-man"
  },
+ "in the shadows": {
+  "checked": "2026-11-28",
+  "release": "2026-10-30",
+  "slug": "in-the-shadows"
+ },
  "josephine": {
   "checked": "2026-11-28",
   "release": "2026-11-20",
   "slug": "josephine"
+ },
+ "klara and the sun": {
+  "checked": "2026-11-28",
+  "release": "2026-10-23",
+  "slug": "klara-and-the-sun"
+ },
+ "knife": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
  },
  "la bola negra": {
   "checked": "2026-11-28",
@@ -159,10 +244,35 @@
   "release": null,
   "slug": null
  },
+ "marie antoinette": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
  "minotaur": {
   "checked": "2026-11-28",
   "release": "2026-11-27",
   "slug": "minotaur"
+ },
+ "mutiny": {
+  "checked": "2026-11-28",
+  "release": "2026-08-21",
+  "slug": "mutiny"
+ },
+ "oasis dont look back in anger": {
+  "checked": "2026-11-28",
+  "release": "2026-09-09",
+  "slug": "oasis-dont-look-back-in-anger"
+ },
+ "one night only": {
+  "checked": "2026-11-28",
+  "release": "2026-08-28",
+  "slug": "one-night-only"
+ },
+ "pirates in an adventure with scientists": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
  },
  "practical magic 2": {
   "checked": "2026-11-28",
@@ -174,6 +284,11 @@
   "release": "2026-09-09",
   "slug": "pressure"
  },
+ "prima facie": {
+  "checked": "2026-11-28",
+  "release": "2026-11-13",
+  "slug": "prima-facie"
+ },
  "primetime": {
   "checked": "2026-11-28",
   "release": "2026-10-30",
@@ -183,6 +298,11 @@
   "checked": "2026-11-28",
   "release": null,
   "slug": null
+ },
+ "ramayana": {
+  "checked": "2026-11-28",
+  "release": "2026-11-06",
+  "slug": "ramayana"
  },
  "resident evil": {
   "checked": "2026-11-28",
@@ -199,10 +319,20 @@
   "release": "2026-09-18",
   "slug": "shaun-the-sheep-the-beast-of-mossy-bottom"
  },
+ "stop that train": {
+  "checked": "2026-11-28",
+  "release": "2026-08-21",
+  "slug": "stop-that-train"
+ },
  "street fighter": {
   "checked": "2026-11-28",
   "release": "2026-10-16",
   "slug": "street-fighter"
+ },
+ "sunny dancer": {
+  "checked": "2026-11-28",
+  "release": "2026-08-14",
+  "slug": "sunny-dancer"
  },
  "supernature": {
   "checked": "2026-11-28",
@@ -239,6 +369,36 @@
   "release": null,
   "slug": null
  },
+ "the hunger games sunrise on the reaping": {
+  "checked": "2026-11-28",
+  "release": "2026-11-18",
+  "slug": "the-hunger-games-sunrise-on-the-reaping"
+ },
+ "the incomer": {
+  "checked": "2026-11-28",
+  "release": "2026-09-04",
+  "slug": "the-incomer"
+ },
+ "the influencer project": {
+  "checked": "2026-11-28",
+  "release": "2026-10-16",
+  "slug": "the-influencer-project"
+ },
+ "the man who fell to earth": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
+ "the match": {
+  "checked": "2026-11-28",
+  "release": "2026-11-20",
+  "slug": "the-match"
+ },
+ "the others": {
+  "checked": "2026-11-28",
+  "release": null,
+  "slug": null
+ },
  "the summer book": {
   "checked": "2026-11-28",
   "release": null,
@@ -248,6 +408,11 @@
   "checked": "2026-11-28",
   "release": "2026-10-09",
   "slug": "the-uprising"
+ },
+ "the weight": {
+  "checked": "2026-11-28",
+  "release": "2026-10-02",
+  "slug": "the-weight"
  },
  "tony": {
   "checked": "2026-11-28",
@@ -273,6 +438,11 @@
   "checked": "2026-11-28",
   "release": "2026-11-06",
   "slug": "wild-horse-nine"
+ },
+ "wildwood": {
+  "checked": "2026-11-28",
+  "release": "2026-10-23",
+  "slug": "wildwood"
  },
  "you can see everything": {
   "checked": "2026-11-28",
