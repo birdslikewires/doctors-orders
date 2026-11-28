@@ -70,6 +70,10 @@ class TimecodeTests(unittest.TestCase):
         )
         self.assertEqual(films(desc), [("Hexed", 2700), ("More Than Ever", 3000)])
 
+    def test_segment_names_are_dropped_even_when_reviewed(self):
+        desc = "01:00 Bond-themed Questions Schmestions review\n02:00 Take It or Leave It review\n03:00 Midwinter Break review"
+        self.assertEqual([f for f, _ in films(desc)], ["Midwinter Break"])
+
     def test_extra_takes_prefixes(self):
         desc = (
             "01:00 Bonus Review: Wendell and Wild\n02:00 Bonus Reiew: Kaliedoscope\n03:00 BONUS REVIEW: Inland\n"
@@ -149,6 +153,13 @@ class TwinTests(unittest.TestCase):
         main = self.ep("Does WILD HORSE NINE beat BANSHEES?", 5, "09:15 La Bola Negra review\n47:06 Wild Horse Nine review", "main")
         ad_free = self.ep("Martin McDonagh is back", 5, "09:15 La Bola Negra review\n47:06 Wild Horse Nine review", "extra")
         self.assertIs(build.pair_twins([ad_free], [main])[id(main)], ad_free)
+
+    def test_forced_pair(self):
+        main = self.ep("Deadpool & Wolverine: Top or tiresome?", 26, "10:00 Deadpool and Wolverine review\n20:00 The Echo review", "main")
+        wrong_notes = self.ep("SOMETHING ABOUT DEADPOOL OR Brat summer? (Ad free)", 25, "10:00 Twisters review\n20:00 Thelma review", "extra")
+        self.assertEqual(build.pair_twins([wrong_notes], [main]), {})
+        forced = [{"episode": main["date"], "private_title": "something about deadpool"}]
+        self.assertIs(build.pair_twins([wrong_notes], [main], forced)[id(main)], wrong_notes)
 
     def test_build_marks_unpaired_extras_as_bonus(self):
         public = FeedTests.FEED

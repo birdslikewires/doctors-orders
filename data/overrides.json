@@ -1,5 +1,5 @@
 {
-  "_help": "Hand corrections applied after extraction. 'episode' is the episode's date (YYYY-MM-DD); 'show' is take, take2 or ultra (optional). 'rename' without an episode applies everywhere. 'time' is in seconds. 'tv' lists titles that are television rather than films. 'vue' maps a film title to its myvue.com/film/<slug> page when the automatic guess fails.",
+  "_help": "Hand corrections applied after extraction. 'episode' is the episode's date (YYYY-MM-DD); 'show' is take, bonus, take2 or ultra (optional). 'rename' without an episode applies everywhere. 'time' is in seconds. 'tv' lists titles that are television rather than films. 'vue' maps a film title to its myvue.com/film/<slug> page when the automatic guess fails. 'pair' matches an ad-free Extra Takes episode (by a piece of its title) to the public episode on a given date, for weeks the automatic matching misses.",
   "drop": [
     {"episode": "2026-07-30", "film": "AI don't like that"},
     {"episode": "2026-04-02", "film": "Head of Integrity"},
@@ -40,6 +40,9 @@
     "Heartstopper S2", "Extrapolations", "Dead Ringers", "The Crown", "Five Days at Memorial", "Irma Vep",
     "The Essex Serpent", "Pistol", "The Midwich Cuckoos", "Man Vs Bee", "Bob’s Burgers", "Twenty Twenty Six",
     "A Gentleman in Moscow", "Squaring the Circle", "Peaky Blinders"
+  ],
+  "pair": [
+    {"episode": "2024-07-26", "private_title": "SOMETHING ABOUT DEADPOOL"}
   ],
   "vue": {
     "Ebenezer": "ebenezer-a-christmas-carol"

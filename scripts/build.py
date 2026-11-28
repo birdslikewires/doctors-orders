@@ -178,7 +178,7 @@ SKIP_LABEL = re.compile(
         # Regular Extra Takes segments
         questions?\s+schmestions? | o(?:ne|en)\s+frame\s+back.* | five\s+questions?\s+film\s+club.* |
         (?:weekend\s+|christmas\s+)?watch\s*list.* | .*\bnot\s*list\b.* | pretentious,?\s+moi.* | plot\s+smash.* |
-        physical\s+product.* | midwinter\s+break | markstermind.* | news(?:\s+and\s+travel)? | backstage\s+extras |
+        physical\s+product.* | markstermind.* | news(?:\s+and\s+travel)? | backstage\s+extras |
         .*\bpredictions?\b.* | look\s+ahead\b.* | .*\bfeature | .*\bfilms\s+of\s+the\s+year\b.* | .*\bbest\s+and\s+worst\b.*
     )$""",
     re.I | re.X,
@@ -247,6 +247,10 @@ def clean_label(label: str) -> tuple[str, bool, bool]:
     return s, said_review, reissue
 
 
+# Segment names that should never be listed, even when the line says "review".
+SEGMENT_NAME = re.compile(r"^(?:.* )?(?:take ?it or leave ?it|questions? schmestions?|o(?:ne|en) frame back|five questions? film club)(?: .*)?$")
+
+
 def is_extended_interview(name: str, description: str) -> bool:
     """Extra Takes lists longer guest chats as "MORE Paul Mescal" or "More Billy Crystal" (but not "More Than Ever")."""
     m = re.match(r"^(MORE|More)\s+(.+)$", name)
@@ -296,6 +300,8 @@ def timecoded_reviews(description: str, duration: int | None, strict: bool = Fal
         if not name or not re.search(r"[A-Za-z0-9]", name):
             continue
         if re.match(r"(?i)^(the\s+)?(box\s*office|interview|laughter\s+lift)", name) or is_extended_interview(name, description):
+            continue
+        if SEGMENT_NAME.match(norm(name)):
             continue
         if not said_review and (strict or SKIP_LABEL.match(name) or looks_like_guest(name, description)):
             continue
@@ -556,7 +562,7 @@ def title_similarity(a: str, b: str) -> float:
     return jaccard(set(norm(AD_FREE.sub(" ", a)).split()), set(norm(AD_FREE.sub(" ", b)).split()))
 
 
-def pair_twins(private_eps: list[dict], public_eps: list[dict]) -> dict[int, dict]:
+def pair_twins(private_eps: list[dict], public_eps: list[dict], forced: list[dict] | None = None) -> dict[int, dict]:
     """Match each ad-free copy to its public episode. Returns {id(public episode): private episode}.
 
     Most weeks the private feed carries both an ad-free copy of the main show and a separate bonus
@@ -566,6 +572,13 @@ def pair_twins(private_eps: list[dict], public_eps: list[dict]) -> dict[int, dic
     """
     films = {id(ep): {norm(r["film"]) for r in extract_reviews(ep)} for ep in private_eps + public_eps}
     candidates = []
+    # Hand pairings from overrides.json, for weeks where the ad-free copy went out with the wrong notes.
+    for rule in forced or []:
+        for pep in private_eps:
+            if rule["private_title"].lower() in pep["title"].lower():
+                for ep in public_eps:
+                    if ep["date"] == rule["episode"]:
+                        candidates.append((2.0, 0, id(pep), id(ep), pep))
     for pep in private_eps:
         if pep["show"] != "take":
             continue
@@ -634,7 +647,7 @@ def build(public_xml: bytes, private_xml: bytes | None, passphrase: str | None, 
         apple_cache = apple_links(public_eps, apple_cache)
 
     # Pair ad-free twins with their public episode; everything else in the private feed stands alone.
-    twins = pair_twins(private_eps, public_eps)
+    twins = pair_twins(private_eps, public_eps, overrides.get("pair"))
     paired = {id(p) for p in twins.values()}
     extras = []
     for pep in private_eps:
