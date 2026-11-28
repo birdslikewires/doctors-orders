@@ -2,6 +2,7 @@
 # Look up Vue links from this machine, then commit and push the cache so the site redeploys with them.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+echo "== $(date '+%Y-%m-%d %H:%M')"
 
 git pull --quiet --ff-only
 python3 scripts/vue_refresh.py
