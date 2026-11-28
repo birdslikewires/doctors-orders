@@ -1,0 +1,47 @@
+{
+  "_help": "Hand corrections applied after extraction. 'episode' is the episode's date (YYYY-MM-DD); 'show' is take, take2 or ultra (optional). 'rename' without an episode applies everywhere. 'time' is in seconds. 'tv' lists titles that are television rather than films. 'vue' maps a film title to its myvue.com/film/<slug> page when the automatic guess fails.",
+  "drop": [
+    {"episode": "2026-07-30", "film": "AI don't like that"},
+    {"episode": "2026-04-02", "film": "Head of Integrity"},
+    {"episode": "2023-06-23", "film": "Aisling Bea and Lara McDonnell"},
+    {"episode": "2023-04-07", "film": "Mia Hansen-Løve"},
+    {"episode": "2022-08-12", "film": "Get Out"},
+    {"episode": "2022-08-12", "film": "US"},
+    {"episode": "2022-08-19", "film": "Game of Thrones"},
+    {"episode": "2022-07-22", "film": "Normal People"}
+  ],
+  "add": [
+    {"episode": "2026-04-02", "film": "The Drama"},
+    {"episode": "2026-04-02", "film": "Fuze"},
+    {"episode": "2026-04-02", "film": "The Super Mario Galaxy Movie"},
+    {"episode": "2026-04-02", "film": "Twenty Twenty Six", "tv": true}
+  ],
+  "rename": [
+    {"from": "Orindary Angels", "to": "Ordinary Angels"},
+    {"from": "Somone’s Daughter, Someone’s Son", "to": "Someone’s Daughter, Someone’s Son"},
+    {"from": "Dungeon’s And Dragons: Honor Among Thieves", "to": "Dungeons & Dragons: Honour Among Thieves"},
+    {"from": "Epic Tales", "to": "Epic Tails"},
+    {"from": "Salburn", "to": "Saltburn"},
+    {"from": "The Substance Evil", "to": "The Substance"},
+    {"from": "Avatar Fire & Ash", "to": "Avatar: Fire and Ash"},
+    {"from": "The Way of Water", "to": "Avatar: The Way of Water"},
+    {"from": "Godzilla x Kong", "to": "Godzilla x Kong: The New Empire"},
+    {"from": "Lilo and Stitch", "to": "Lilo & Stitch"},
+    {"from": "Federer Twelve Final Days", "to": "Federer: Twelve Final Days"},
+    {"from": "Hunger Games The Ballad of Songbirds & Snakes", "to": "The Hunger Games: The Ballad of Songbirds & Snakes"},
+    {"from": "Ghosts", "episode": "2026-10-22", "to": "Ghosts: The Possession of Button House"},
+    {"from": "Jackass: best and last", "to": "Jackass: Best and Last"},
+    {"from": "I.S.S", "to": "I.S.S."}
+  ],
+  "time": [],
+  "tv": [
+    "Eric", "The Studio", "Adolescence", "The Last of Us S2", "Down Cemetery Road", "Toxic Town", "Slow Horses",
+    "Bad Sisters", "House of the Dragon", "Stranger Things", "The Bear", "The Bear Season 2", "Alien: Earth", "Fargo",
+    "Heartstopper S2", "Extrapolations", "Dead Ringers", "The Crown", "Five Days at Memorial", "Irma Vep",
+    "The Essex Serpent", "Pistol", "The Midwich Cuckoos", "Man Vs Bee", "Bob’s Burgers", "Twenty Twenty Six",
+    "A Gentleman in Moscow", "Squaring the Circle", "Peaky Blinders"
+  ],
+  "vue": {
+    "Ebenezer": "ebenezer-a-christmas-carol"
+  }
+}

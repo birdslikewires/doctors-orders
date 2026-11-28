@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doctor's Orders</title>
+  <meta name="description" content="Every film Mark Kermode has reviewed on Kermode &amp; Mayo's Take, newest first, with a player that jumps straight to each review.">
+  <meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141114" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1><span class="rx" aria-hidden="true">℞</span> Doctor's Orders</h1>
+      <button class="icon-button" id="open-settings" type="button" aria-label="Settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66a.49.49 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.08.74 1.69.99l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65a7.3 7.3 0 0 0 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.66Z"/></svg>
+      </button>
+    </div>
+    <p class="tagline">Every film Mark has reviewed on <em>Kermode &amp; Mayo's Take</em>, newest first. Tap a time to hear the review.</p>
+  </header>
+
+  <div class="toolbar" role="search">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></svg>
+      <input id="search" type="search" placeholder="Search films" autocomplete="off" enterkeyhint="search" aria-label="Search films">
+    </label>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="cinema" aria-pressed="false">In cinemas</button>
+      <button type="button" class="chip" data-filter="want" aria-pressed="false">Want to see</button>
+      <button type="button" class="chip" data-filter="unseen" aria-pressed="false">Not seen</button>
+    </div>
+  </div>
+
+  <main id="list" aria-live="polite">
+    <p class="empty">Loading reviews…</p>
+  </main>
+
+  <footer class="site-footer">
+    <p id="updated"></p>
+    <p>An unofficial fan index, not affiliated with Kermode &amp; Mayo, Sony Music or Vue. Audio streams from the show's own feed.</p>
+  </footer>
+
+  <section class="player" id="player" hidden aria-label="Player">
+    <div class="player-meta">
+      <p class="player-film" id="player-film"></p>
+      <p class="player-episode" id="player-episode"></p>
+    </div>
+    <div class="player-controls">
+      <button type="button" class="icon-button" id="back" aria-label="Back 15 seconds">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"/><text x="12" y="16.2" text-anchor="middle" font-size="6.5" font-weight="700">15</text></svg>
+      </button>
+      <button type="button" class="play-toggle" id="toggle" aria-label="Pause">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button type="button" class="icon-button" id="forward" aria-label="Forward 30 seconds">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8Z"/><text x="12" y="16.2" text-anchor="middle" font-size="6.5" font-weight="700">30</text></svg>
+      </button>
+      <button type="button" class="icon-button" id="close-player" aria-label="Close player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="player-progress">
+      <span id="elapsed">0:00</span>
+      <input id="scrub" type="range" min="0" max="100" step="1" value="0" aria-label="Position">
+      <span id="remaining">0:00</span>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </section>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" class="settings-form" id="settings-form">
+      <h2 id="settings-title">Settings</h2>
+
+      <fieldset id="extra-fieldset" hidden>
+        <legend>Extra Takes</legend>
+        <p class="hint" id="extra-status">Enter the site passphrase to play the ad-free and Take Two episodes. It's kept on this device only.</p>
+        <label class="field">
+          <span>Passphrase</span>
+          <input id="passphrase" type="password" aria-label="Passphrase" autocomplete="current-password" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        </label>
+        <div class="row">
+          <button type="button" class="button" id="unlock">Unlock</button>
+          <button type="button" class="button quiet" id="lock" hidden>Forget passphrase</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Playback</legend>
+        <label class="field">
+          <span>Start each review this many seconds early</span>
+          <input id="lead" type="number" min="0" max="120" step="5" inputmode="numeric">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>List</legend>
+        <label class="check"><input type="checkbox" id="hide-tv"> Hide TV reviews</label>
+        <label class="check"><input type="checkbox" id="hide-seen"> Hide films I've seen</label>
+      </fieldset>
+
+      <div class="row end">
+        <button class="button" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="episode-template">
+    <section class="episode">
+      <header class="episode-head">
+        <h2><time></time><span class="new-badge" hidden>New</span></h2>
+        <p class="episode-title"></p>
+        <p class="episode-links"></p>
+      </header>
+      <ol class="films"></ol>
+    </section>
+  </template>
+
+  <template id="film-template">
+    <li class="film">
+      <div class="film-main">
+        <h3 class="film-name"></h3>
+        <p class="badges"></p>
+        <p class="blurb"></p>
+      </div>
+      <div class="film-actions">
+        <button type="button" class="play" data-action="play"></button>
+        <button type="button" class="mark want" data-action="want" aria-pressed="false" aria-label="Want to see">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </button>
+        <button type="button" class="mark seen" data-action="seen" aria-pressed="false" aria-label="Seen it">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </button>
+        <a class="vue" target="_blank" rel="noopener" hidden>Vue</a>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

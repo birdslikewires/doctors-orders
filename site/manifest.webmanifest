@@ -1,0 +1,14 @@
+{
+  "name": "Doctor's Orders",
+  "short_name": "Doctor's Orders",
+  "description": "Every film Mark Kermode has reviewed on Kermode & Mayo's Take.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1ea",
+  "theme_color": "#a8241c",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

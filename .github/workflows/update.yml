@@ -1,0 +1,65 @@
+name: Update and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "20 6 * * *"        # daily catch-all
+    - cron: "20 13-21/2 * * 4"  # Thursday afternoons, when the main show usually drops
+    - cron: "20 7-11/2 * * 5"   # Friday mornings, for Take Two
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install cryptography (only needed for Extra Takes)
+        run: pip install --quiet cryptography
+
+      - name: Test
+        run: python -m unittest discover tests
+
+      - name: Build reviews.json
+        env:
+          PRIVATE_FEED_URL: ${{ secrets.PRIVATE_FEED_URL }}
+          PLAYER_PASSPHRASE: ${{ secrets.PLAYER_PASSPHRASE }}
+        run: python scripts/build.py
+
+      - name: Save lookup caches
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit --quiet -m "Update Apple and Vue lookup caches"
+            git push --quiet
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
