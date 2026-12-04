@@ -44,6 +44,11 @@
   "release": "2026-09-18",
   "slug": "bad-apples"
  },
+ "behemoth": {
+  "checked": "2026-12-04",
+  "release": "2026-12-04",
+  "slug": "behemoth"
+ },
  "bitter christmas": {
   "checked": "2026-11-28",
   "release": "2026-08-28",
@@ -189,6 +194,11 @@
   "release": "2026-11-06",
   "slug": "i-play-rocky"
  },
+ "i see buildings fall like lightning": {
+  "checked": "2026-12-04",
+  "release": "2026-12-04",
+  "slug": "i-see-buildings-fall-like-lightning"
+ },
  "i want your sex": {
   "checked": "2026-11-28",
   "release": "2026-08-28",
@@ -259,6 +269,11 @@
   "release": "2026-08-21",
   "slug": "mutiny"
  },
+ "nuisance bear": {
+  "checked": "2026-12-04",
+  "release": null,
+  "slug": null
+ },
  "oasis dont look back in anger": {
   "checked": "2026-11-28",
   "release": "2026-09-09",
@@ -304,6 +319,11 @@
   "release": "2026-11-06",
   "slug": "ramayana"
  },
+ "ray gunn": {
+  "checked": "2026-12-04",
+  "release": null,
+  "slug": null
+ },
  "resident evil": {
   "checked": "2026-11-28",
   "release": "2026-09-18",
@@ -318,6 +338,11 @@
   "checked": "2026-11-28",
   "release": "2026-09-18",
   "slug": "shaun-the-sheep-the-beast-of-mossy-bottom"
+ },
+ "sir michael caine remembered": {
+  "checked": "2026-12-04",
+  "release": null,
+  "slug": null
  },
  "stop that train": {
   "checked": "2026-11-28",
@@ -343,6 +368,11 @@
   "checked": "2026-11-28",
   "release": "2026-08-21",
   "slug": "teenage-sex-and-death-at-camp-miasma"
+ },
+ "the cat in the hat": {
+  "checked": "2026-12-04",
+  "release": "2026-12-04",
+  "slug": "the-cat-in-the-hat"
  },
  "the death of robin hood": {
   "checked": "2026-11-28",
@@ -423,6 +453,11 @@
   "checked": "2026-11-28",
   "release": "2026-10-02",
   "slug": "verity"
+ },
+ "violent night 2": {
+  "checked": "2026-12-04",
+  "release": "2026-12-04",
+  "slug": "violent-night-2"
  },
  "whalefall": {
   "checked": "2026-11-28",
