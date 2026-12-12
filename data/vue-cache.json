@@ -214,6 +214,11 @@
   "release": "2026-10-30",
   "slug": "in-the-shadows"
  },
+ "it s a wonderful life": {
+  "checked": "2026-12-12",
+  "release": "2026-12-11",
+  "slug": "its-a-wonderful-life"
+ },
  "josephine": {
   "checked": "2026-11-28",
   "release": "2026-11-20",
@@ -254,6 +259,11 @@
   "release": null,
   "slug": null
  },
+ "marama": {
+  "checked": "2026-12-12",
+  "release": "2026-12-11",
+  "slug": "marama"
+ },
  "marie antoinette": {
   "checked": "2026-12-08",
   "release": null,
@@ -283,6 +293,11 @@
   "checked": "2026-11-28",
   "release": "2026-08-28",
   "slug": "one-night-only"
+ },
+ "onslaught": {
+  "checked": "2026-12-12",
+  "release": "2026-12-11",
+  "slug": "onslaught"
  },
  "pirates in an adventure with scientists": {
   "checked": "2026-12-08",
@@ -328,6 +343,11 @@
   "checked": "2026-11-28",
   "release": "2026-09-18",
   "slug": "resident-evil"
+ },
+ "santiago the camino therapy": {
+  "checked": "2026-12-12",
+  "release": null,
+  "slug": null
  },
  "sense and sensibility": {
   "checked": "2026-11-28",
@@ -398,6 +418,11 @@
   "checked": "2026-12-08",
   "release": null,
   "slug": null
+ },
+ "the holiday": {
+  "checked": "2026-12-12",
+  "release": "2026-12-11",
+  "slug": "the-holiday"
  },
  "the hunger games sunrise on the reaping": {
   "checked": "2026-11-28",
