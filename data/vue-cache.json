@@ -1,6 +1,6 @@
 {
  "50 years of punk": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -15,12 +15,12 @@
   "slug": "ali-g-who-iz-i"
  },
  "all rivers spill their story to the sea": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
  "and sons": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -30,9 +30,14 @@
   "slug": "animol"
  },
  "april x": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
+ },
+ "avengers doomsday": {
+  "checked": "2026-12-18",
+  "release": "2026-12-18",
+  "slug": "avengers-doomsday"
  },
  "babystar": {
   "checked": "2026-11-28",
@@ -60,7 +65,7 @@
   "slug": null
  },
  "boorman and the devil": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -70,7 +75,7 @@
   "slug": "buddy"
  },
  "carrie": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -78,6 +83,11 @@
   "checked": "2026-11-28",
   "release": "2026-10-23",
   "slug": "clayface"
+ },
+ "coward": {
+  "checked": "2026-12-18",
+  "release": "2027-01-01",
+  "slug": "coward"
  },
  "coyote vs acme": {
   "checked": "2026-11-28",
@@ -94,6 +104,11 @@
   "release": "2026-10-02",
   "slug": "digger"
  },
+ "dune": {
+  "checked": "2026-12-18",
+  "release": "2026-12-04",
+  "slug": "dune"
+ },
  "ebenezer": {
   "checked": "2026-11-28",
   "release": "2026-11-13",
@@ -105,7 +120,7 @@
   "slug": "everest-the-other-side"
  },
  "everybody digs bill evans": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -145,7 +160,7 @@
   "slug": "forgotten-island"
  },
  "gail daughtrey and the celebrity sex pass": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -230,7 +245,7 @@
   "slug": "klara-and-the-sun"
  },
  "knife": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -265,7 +280,7 @@
   "slug": "marama"
  },
  "marie antoinette": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -299,6 +314,11 @@
   "release": "2026-12-11",
   "slug": "onslaught"
  },
+ "paper tiger": {
+  "checked": "2026-12-18",
+  "release": "2027-01-01",
+  "slug": "paper-tiger"
+ },
  "pirates in an adventure with scientists": {
   "checked": "2026-12-08",
   "release": null,
@@ -325,7 +345,7 @@
   "slug": "primetime"
  },
  "queen at sea": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -380,7 +400,7 @@
   "slug": "sunny-dancer"
  },
  "supernature": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -400,7 +420,7 @@
   "slug": "the-death-of-robin-hood"
  },
  "the devils": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -415,7 +435,7 @@
   "slug": "the-end-of-oak-street"
  },
  "the further misadventures of cliff booth": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -440,7 +460,7 @@
   "slug": "the-influencer-project"
  },
  "the man who fell to earth": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
@@ -450,7 +470,7 @@
   "slug": "the-match"
  },
  "the others": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-18",
   "release": null,
   "slug": null
  },
